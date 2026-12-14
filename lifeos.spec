@@ -11,7 +11,6 @@ a = Analysis(
     pathex=[],
     binaries=[],
     datas=[
-        ('app/prompts', 'app/prompts'),
         ('.env.example', '.'),
     ],
     hiddenimports=[
