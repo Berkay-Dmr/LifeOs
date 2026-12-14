@@ -6,6 +6,7 @@ from datetime import datetime
 from dataclasses import dataclass
 
 from app.database.sqlite import get_connection
+from app.utils.time import utc_now
 
 import logging
 
@@ -49,7 +50,7 @@ def extract_entities(text: str) -> list[Entity]:
                         id=str(uuid.uuid4())[:12],
                         name=name,
                         type=entity_type,
-                        created_at=datetime.utcnow(),
+                        created_at=utc_now(),
                     ))
 
     return entities

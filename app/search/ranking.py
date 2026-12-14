@@ -4,6 +4,7 @@ from datetime import datetime
 
 from app.config.settings import LifeOSSettings
 from app.models.search import SearchResult
+from app.utils.time import utc_now
 
 
 def rank_results(
@@ -127,7 +128,7 @@ def _recency_score(r: SearchResult) -> float:
 
     try:
         mod_date = datetime.fromisoformat(r.modified_at)
-        days_ago = (datetime.utcnow() - mod_date).days
+        days_ago = (utc_now() - mod_date).days
         # Linear decay over 1 year
         return max(0.2, 1.0 - (days_ago / 365))
     except Exception:

@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from app.utils.time import utc_now
+
 
 @dataclass
 class Project:
@@ -13,8 +15,8 @@ class Project:
     framework: str | None = None
     description: str | None = None
     status: str = "active"
-    created_at: datetime = field(default_factory=datetime.utcnow)
-    updated_at: datetime = field(default_factory=datetime.utcnow)
+    created_at: datetime = field(default_factory=utc_now)
+    updated_at: datetime = field(default_factory=utc_now)
 
     @classmethod
     def from_row(cls, row) -> Project:
@@ -42,7 +44,7 @@ class MemoryEvent:
     entities: list[str] = field(default_factory=list)
     source: str | None = None
     confidence: float = 1.0
-    created_at: datetime = field(default_factory=datetime.utcnow)
+    created_at: datetime = field(default_factory=utc_now)
 
     @classmethod
     def from_row(cls, row) -> MemoryEvent:
@@ -79,7 +81,7 @@ class Decision:
     superseded_by: str | None = None
     confidence: float = 1.0
     source: str | None = None
-    created_at: datetime = field(default_factory=datetime.utcnow)
+    created_at: datetime = field(default_factory=utc_now)
 
     @classmethod
     def from_row(cls, row) -> Decision:
@@ -117,7 +119,7 @@ class Bug:
     solution: str | None = None
     resolved_at: str | None = None
     confidence: float = 1.0
-    created_at: datetime = field(default_factory=datetime.utcnow)
+    created_at: datetime = field(default_factory=utc_now)
 
     @classmethod
     def from_row(cls, row) -> Bug:

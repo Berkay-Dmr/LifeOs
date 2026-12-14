@@ -5,6 +5,7 @@ import uuid
 from datetime import datetime
 
 from app.database.sqlite import get_connection
+from app.utils.time import utc_now
 
 import logging
 
@@ -72,7 +73,7 @@ def merge_memories(existing_id: str, new_content: str) -> None:
                 """UPDATE memories
                    SET source_count = ?, updated_at = ?
                    WHERE id = ?""",
-                (new_count, datetime.utcnow().isoformat(), existing_id)
+                (new_count, utc_now().isoformat(), existing_id)
             )
             logger.info("Merged memory %s (count: %d)", existing_id, new_count)
 
@@ -306,7 +307,7 @@ def store_todos(todos: list[dict]) -> int:
 
             if not existing:
                 task_id = str(uuid.uuid4())[:12]
-                now = datetime.utcnow().isoformat()
+                now = utc_now().isoformat()
                 conn.execute(
                     """INSERT INTO tasks (id, text, priority, status, source, line, created_at)
                        VALUES (?, ?, ?, ?, ?, ?, ?)""",

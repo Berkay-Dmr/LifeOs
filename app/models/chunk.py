@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from app.utils.time import utc_now
+
 
 @dataclass
 class Chunk:
@@ -14,4 +16,4 @@ class Chunk:
     page: int | None = None
     section: str | None = None
     embedding_id: int | None = None
-    created_at: datetime = field(default_factory=datetime.utcnow)
+    created_at: datetime = field(default_factory=utc_now)

@@ -4,6 +4,7 @@ import math
 from datetime import datetime, timedelta
 
 from app.database.sqlite import get_connection
+from app.utils.time import utc_now
 
 import logging
 
@@ -27,7 +28,7 @@ def calculate_importance_score(
     # Recency bonus (exponential decay)
     try:
         created = datetime.fromisoformat(created_at)
-        days_old = (datetime.utcnow() - created).days
+        days_old = (utc_now() - created).days
         recency = math.exp(-days_old / 30)  # 30-day half-life
     except Exception:
         recency = 0.5
@@ -143,7 +144,7 @@ def get_memory_stats() -> dict:
 
         # Stale (not accessed in 30 days)
         try:
-            cutoff = (datetime.utcnow() - timedelta(days=30)).isoformat()
+            cutoff = (utc_now() - timedelta(days=30)).isoformat()
             row = conn.execute(
                 "SELECT COUNT(*) as cnt FROM memory_events WHERE last_accessed < ?",
                 (cutoff,)
@@ -173,7 +174,7 @@ def get_important_memories(limit: int = 10) -> list[dict]:
 
 def get_stale_memories(days: int = 30) -> list[dict]:
     """Get memories that haven't been accessed recently."""
-    cutoff = (datetime.utcnow() - timedelta(days=days)).isoformat()
+    cutoff = (utc_now() - timedelta(days=days)).isoformat()
 
     with get_connection() as conn:
         try:

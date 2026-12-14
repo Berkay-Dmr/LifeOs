@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from app.database.repositories import list_documents, list_memories
+from app.utils.time import utc_now
 
 import logging
 
@@ -68,7 +69,7 @@ def build_timeline(days: int = 30) -> list[TimelineEvent]:
     events.sort(key=lambda e: e.date, reverse=True)
 
     if days > 0:
-        cutoff = datetime.utcnow().strftime("%Y-%m-%d")
+        cutoff = utc_now().strftime("%Y-%m-%d")
         events = [e for e in events if e.date <= cutoff]
 
     return events[:50]

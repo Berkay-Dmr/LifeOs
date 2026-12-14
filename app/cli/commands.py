@@ -11,6 +11,7 @@ from rich.panel import Panel
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
 from app.config.settings import get_settings, LifeOSSettings
+from app.utils.time import utc_now
 
 # Fix Windows encoding for Rich output
 if sys.platform == "win32":
@@ -1434,7 +1435,7 @@ def bulk_delete(ext: str | None, pattern: str | None, older_than: int | None, dr
     if older_than:
         if dry_run:
             from datetime import datetime, timedelta
-            cutoff = (datetime.utcnow() - timedelta(days=older_than)).isoformat()
+            cutoff = (utc_now() - timedelta(days=older_than)).isoformat()
             with get_connection() as conn:
                 cnt = conn.execute(
                     "SELECT COUNT(*) FROM documents WHERE modified_at < ?", (cutoff,)

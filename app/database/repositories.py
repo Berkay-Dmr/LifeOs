@@ -9,6 +9,7 @@ from app.models.document import Document
 from app.models.chunk import Chunk
 from app.models.memory import Memory
 from app.models.chat import ChatSession, ChatMessage
+from app.utils.time import utc_now
 
 
 # ── Documents ──────────────────────────────────────────────
@@ -231,7 +232,7 @@ def count_memories() -> int:
 
 def create_chat_session(title: str) -> ChatSession:
     session_id = str(uuid.uuid4())
-    now = datetime.utcnow().isoformat()
+    now = utc_now().isoformat()
     with get_connection() as conn:
         conn.execute(
             "INSERT INTO chat_sessions (id, title, created_at, updated_at) VALUES (?, ?, ?, ?)",
@@ -242,7 +243,7 @@ def create_chat_session(title: str) -> ChatSession:
 
 def add_chat_message(session_id: str, role: str, content: str) -> ChatMessage:
     msg_id = str(uuid.uuid4())
-    now = datetime.utcnow().isoformat()
+    now = utc_now().isoformat()
     with get_connection() as conn:
         conn.execute(
             "INSERT INTO chat_messages (id, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)",
@@ -308,7 +309,7 @@ def delete_documents_by_pattern(pattern: str) -> int:
 def delete_old_documents(days: int) -> int:
     """Delete documents not modified in the last N days."""
     from datetime import datetime, timedelta
-    cutoff = (datetime.utcnow() - timedelta(days=days)).isoformat()
+    cutoff = (utc_now() - timedelta(days=days)).isoformat()
     with get_connection() as conn:
         doc_ids = [r["id"] for r in conn.execute(
             "SELECT id FROM documents WHERE modified_at < ?", (cutoff,)
