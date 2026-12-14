@@ -12,6 +12,7 @@ from app.database.repositories import (
     set_index_meta,
 )
 from app.utils.hashing import sha256_text
+from app.utils.time import utc_now
 
 import logging
 
@@ -38,7 +39,7 @@ def get_registry_stats(root: Path) -> RegistryStats:
 
 def record_index_complete(root: Path) -> None:
     """Record that indexing completed successfully."""
-    now = datetime.utcnow().isoformat()
+    now = utc_now().isoformat()
     set_index_meta("last_index_time", now)
     set_index_meta("last_root", str(root))
     logger.info("Index completed at %s", now)

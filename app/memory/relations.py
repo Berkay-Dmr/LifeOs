@@ -5,6 +5,7 @@ from datetime import datetime
 from dataclasses import dataclass
 
 from app.database.sqlite import get_connection
+from app.utils.time import utc_now
 
 import logging
 
@@ -31,7 +32,7 @@ def create_relation(
         source_entity_id=source_id,
         target_entity_id=target_id,
         relation_type=relation_type,
-        created_at=datetime.utcnow(),
+        created_at=utc_now(),
     )
 
     with get_connection() as conn:

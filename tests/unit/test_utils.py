@@ -7,6 +7,11 @@ import pytest
 
 from app.utils.hashing import sha256_file, sha256_text
 from app.utils.text import truncate, clean_whitespace, count_tokens_approx
+from app.utils.time import utc_now
+
+
+def test_utc_now_returns_naive_datetime():
+    assert utc_now().tzinfo is None
 
 
 class TestSha256Text:

@@ -39,7 +39,7 @@ def build_context(
         for idx, r in chunks:
             source_ref = f"[{idx}]"
             if r.page:
-                source_ref += f" Sayfa {r.page}"
+                source_ref += f" sayfa {r.page}"
             if r.section:
                 source_ref += f" — {r.section}"
 
@@ -72,6 +72,8 @@ def extract_source_references(results: list[SearchResult]) -> list[str]:
         ref = f"[{i}] {r.path}"
         if r.page:
             ref += f" (sayfa {r.page})"
+        if r.section:
+            ref += f" — {r.section}"
         refs.append(ref)
 
     return refs

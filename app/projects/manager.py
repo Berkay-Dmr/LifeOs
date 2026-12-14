@@ -6,6 +6,7 @@ from pathlib import Path
 
 from app.database.sqlite import get_connection
 from app.models.project import Project, MemoryEvent, Decision, Bug
+from app.utils.time import utc_now
 
 import logging
 
@@ -23,7 +24,7 @@ def create_project(
 ) -> Project:
     """Create a new project."""
     project_id = str(uuid.uuid4())[:12]
-    now = datetime.utcnow().isoformat()
+    now = utc_now().isoformat()
 
     with get_connection() as conn:
         conn.execute(
@@ -76,7 +77,7 @@ def update_project(project_id: str, **kwargs) -> None:
     if not updates:
         return
 
-    updates["updated_at"] = datetime.utcnow().isoformat()
+    updates["updated_at"] = utc_now().isoformat()
     set_clause = ", ".join(f"{k} = ?" for k in updates)
     values = list(updates.values()) + [project_id]
 
@@ -139,7 +140,7 @@ def discover_projects(root_path: Path) -> list[Project]:
 def link_file_to_project(project_id: str, document_id: str) -> None:
     """Link a document to a project."""
     link_id = str(uuid.uuid4())[:12]
-    now = datetime.utcnow().isoformat()
+    now = utc_now().isoformat()
 
     with get_connection() as conn:
         conn.execute(
@@ -185,7 +186,7 @@ def create_memory_event(
     """Create a memory event."""
     import json
     event_id = str(uuid.uuid4())[:12]
-    now = datetime.utcnow().isoformat()
+    now = utc_now().isoformat()
     timestamp = now
 
     with get_connection() as conn:
@@ -236,7 +237,7 @@ def create_decision(
     """Create a decision."""
     import json
     dec_id = str(uuid.uuid4())[:12]
-    now = datetime.utcnow().isoformat()
+    now = utc_now().isoformat()
     date = now[:10]
 
     with get_connection() as conn:
@@ -303,7 +304,7 @@ def create_bug(
 ) -> Bug:
     """Create a bug record."""
     bug_id = str(uuid.uuid4())[:12]
-    now = datetime.utcnow().isoformat()
+    now = utc_now().isoformat()
 
     with get_connection() as conn:
         conn.execute(
@@ -321,7 +322,7 @@ def create_bug(
 
 def resolve_bug(bug_id: str, solution: str) -> None:
     """Mark a bug as resolved."""
-    now = datetime.utcnow().isoformat()
+    now = utc_now().isoformat()
     with get_connection() as conn:
         conn.execute(
             "UPDATE bugs SET resolved = 1, solution = ?, resolved_at = ? WHERE id = ?",

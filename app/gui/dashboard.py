@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 
 from app.database.sqlite import get_connection
+from app.utils.time import utc_now
 
 import logging
 
@@ -11,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 def get_activity_summary(days: int = 7) -> dict:
     """Get activity summary for the last N days."""
-    cutoff = (datetime.utcnow() - timedelta(days=days)).isoformat()
+    cutoff = (utc_now() - timedelta(days=days)).isoformat()
 
     summary = {
         "files_changed": 0,

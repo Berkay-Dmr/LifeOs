@@ -4,6 +4,8 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
+from app.utils.time import utc_now
+
 
 @dataclass
 class Document:
@@ -16,5 +18,5 @@ class Document:
     content_hash: str
     created_at: datetime
     modified_at: datetime
-    indexed_at: datetime = field(default_factory=datetime.utcnow)
+    indexed_at: datetime = field(default_factory=utc_now)
     status: str = "indexed"  # indexed | error | pending

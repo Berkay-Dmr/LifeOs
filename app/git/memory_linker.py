@@ -4,6 +4,7 @@ import uuid
 from datetime import datetime
 
 from app.database.sqlite import get_connection
+from app.utils.time import utc_now
 
 import logging
 
@@ -19,7 +20,7 @@ def link_commit_to_memory(
 ) -> None:
     """Link a git commit to a memory event, decision, or bug."""
     link_id = str(uuid.uuid4())[:12]
-    now = datetime.utcnow().isoformat()
+    now = utc_now().isoformat()
 
     with get_connection() as conn:
         conn.execute(
