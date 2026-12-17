@@ -31,10 +31,10 @@
 
 Verileriniz diskinizde kalır; yerel embedding motorları (`sentence-transformers`) ve **Meta FAISS** vektör dizinlemesi ile tamamen makinenizde işlenir.
 
+```text
 📁 Yerel Dosyalar ──► 🔍 Çoklu Parser / OCR ──► ✂️ Akıllı Chunker ──► 🧠 FAISS + SQLite
 │
 🖥️ PySide6 GUI / CLI ◄── 🤖 RAG Engine (Gemini / OpenAI) ◄──────────────────┘
-
 ```
 
 ---
@@ -80,23 +80,22 @@ Verileriniz diskinizde kalır; yerel embedding motorları (`sentence-transformer
 ### 1. Depoyu Klonlayın
 
 ```bash
-git clone [https://github.com/Berkay-Dmr/LifeOs.git](https://github.com/Berkay-Dmr/LifeOs.git)
+git clone https://github.com/Berkay-Dmr/LifeOs.git
 cd LifeOs
 
 ```
 
 ### 2. Sanal Ortam Kurulumu
 
-```powershell
+```bash
 # Sanal ortamı oluşturun
-python -m venv venv
+python -m venv .venv
 
-# Aktif edin (Windows)
-.\venv\Scripts\activate
+# Aktif edin (Windows PowerShell)
+.\.venv\Scripts\Activate.ps1
 
 # Aktif edin (Linux / macOS)
-# source venv/bin/activate
-
+source .venv/bin/activate
 ```
 
 ### 3. Bağımlılıkları Yükleyin
@@ -110,18 +109,18 @@ pip install -e .
 
 Kök dizinde `.env` dosyanızı oluşturun:
 
-```env
-# Aktif AI Sağlayıcısı (gemini | openai)
-LIFEOS_AI_PROVIDER=gemini
+Örnek yapılandırmayı kopyalayın:
 
-# API Anahtarları
-GEMINI_API_KEY=AIzaSy...
-OPENAI_API_KEY=sk-proj-...
-
-# İsteğe Bağlı Kök Dizin
-LIFEOS_ROOT=C:\Users\Kullanici\Belgeler
-
+```powershell
+Copy-Item .env.example .env
 ```
+
+```bash
+cp .env.example .env
+```
+
+API anahtarlarını yalnızca `.env` dosyanızda tutun. `.env` Git tarafından yoksayılır ve
+örnek dosyadaki yer tutucular gerçek anahtar değildir.
 
 ---
 
@@ -205,14 +204,14 @@ lifeos/
 ## 🛡️ Güvenlik ve Gizlilik
 
 * **%100 Yerel Veri Saklama:** İndekslenen tüm metinler, FAISS vektörleri ve SQLite verileri cihazınızda şifrelenmeden veya buluta yüklenmeden yerel diskte saklanır.
-* **Secret Redaction:** İndeksleme sırasında kaynak kod veya dokümanlarda tespit edilen hassas API anahtarları otomatik olarak maskelenir.
+* **Secret Redaction:** Varsayılan regex tabanlı maskeleme bilinen hassas değer biçimlerini yakalamaya çalışır; tüm gizli bilgileri bulacağı garanti edilmez.
 * **Dışarı Kapalı Mimari:** Yapay zekâ sorguları haricinde hiçbir veriniz üçüncü taraf sunuculara iletilmez.
 
 ---
 
 ## 📜 Lisans
 
-Bu proje **MIT Lisansı** kapsamında sunulmaktadır. Ayrıntılar için [`LICENSE`](https://www.google.com/search?q=LICENSE) dosyasına göz atabilirsiniz.
+Bu proje **MIT Lisansı** kapsamında sunulmaktadır. Ayrıntılar için [`LICENSE`](LICENSE) dosyasına göz atabilirsiniz.
 
 ---
 
