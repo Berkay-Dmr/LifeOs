@@ -6,6 +6,12 @@ dist/
 build/
 .env
 .env.*
+!.env.example
+.venv/
+venv/
+.pytest_cache/
+.coverage
+data/
 *.db
 *.faiss
 *.pkl

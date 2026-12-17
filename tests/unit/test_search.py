@@ -18,13 +18,13 @@ def mixed_results():
         SearchResult(
             document_id="doc1", chunk_id="c1",
             title="transkript.pdf", path="transkript.pdf",
-            snippet="Öğrenci No: 25181616071",
+            snippet="Öğrenci No: TEST-STUDENT-ID",
             score=0.8, page=1,
         ),
         SearchResult(
             document_id="doc2", chunk_id="c2",
             title="sgk.pdf", path="sgk.pdf",
-            snippet="Sigortalı T.C. Kimlik No: 10927166024",
+            snippet="Sigortalı T.C. Kimlik No: TEST-NATIONAL-ID",
             score=0.6, page=3,
         ),
         SearchResult(
